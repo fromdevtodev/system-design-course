@@ -1,0 +1,7 @@
+flowchart LR
+  C["POST /bookings<br/>BookingController"] --> S["BookingService<br/>@Transactional"]
+  S -->|"1 · check<br/>hasActiveBooking"| R["BookingRepository<br/>JdbcClient"]
+  S -->|"2 · write<br/>insert"| R
+  R -->|"SQL"| D[("PostgreSQL<br/>partial unique index")]
+  D -.->|"23505 unique_violation"| S
+  S -.->|"SlotAlreadyBookedException"| H["BookingExceptionHandler<br/>HTTP 409"]

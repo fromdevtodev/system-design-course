@@ -1,0 +1,8 @@
+stateDiagram-v2
+  [*] --> active: book (index enforces one active per slot)
+  active --> cancelled: cancel
+  cancelled --> [*]
+  note right of active
+    Only rows in this state
+    are covered by the partial unique index
+  end note

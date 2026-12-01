@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant App as Application
+  participant DB as Database
+  App->>DB: INSERT booking
+  DB-->>DB: commit succeeds
+  DB--xApp: response lost (connection drops)
+  Note over App: Did it commit? The application cannot tell.
+  Note over App,DB: Never confirm without knowing. Making retries safe comes later (idempotency).

@@ -1,0 +1,18 @@
+erDiagram
+  PROVIDERS ||--o{ BOOKINGS : "has"
+  PATIENTS  ||--o{ BOOKINGS : "makes"
+  PROVIDERS {
+    int id PK
+    text name
+  }
+  PATIENTS {
+    int id PK
+    text name
+  }
+  BOOKINGS {
+    bigint id PK
+    int provider_id FK
+    int patient_id FK
+    timestamptz starts_at
+    text status "active or cancelled; rows are never deleted"
+  }

@@ -1,0 +1,9 @@
+sequenceDiagram
+  participant A as Alex's request
+  participant S as Sam's request
+  participant DB as Database (partial unique index)
+  A->>DB: INSERT booking (Alex)
+  DB-->>A: OK (committed)
+  S->>DB: INSERT booking (Sam)
+  DB-->>S: ERROR 23505 unique_violation
+  Note over S: Application maps it to 409: slot just taken, offer the next free time

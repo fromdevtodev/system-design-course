@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant A as Alex's request
+  participant S as Sam's request
+  participant DB as Database (slot 10:00)
+  A->>DB: SELECT active bookings for 10:00
+  DB-->>A: none (free)
+  S->>DB: SELECT active bookings for 10:00
+  DB-->>S: none (free)
+  Note over A,S: The gap: nothing prevents a second request here
+  A->>DB: INSERT booking (Alex)
+  DB-->>A: OK
+  S->>DB: INSERT booking (Sam)
+  DB-->>S: OK
+  Note over DB: Two active bookings. Invariant broken.

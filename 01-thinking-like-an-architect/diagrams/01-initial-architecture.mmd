@@ -1,0 +1,3 @@
+flowchart LR
+  C["Client<br/>web / mobile"] -->|"POST /bookings"| A["Booking application<br/>modular monolith"]
+  A -->|"SQL"| D[("Relational database<br/>providers · patients · bookings")]
