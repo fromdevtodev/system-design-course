@@ -1,0 +1,14 @@
+sequenceDiagram
+  actor P as Patient
+  participant B as Bookings
+  participant N as Notifications
+  Note over P,N: Design B: save first, then notify with a short timeout
+  P->>B: book 10:00
+  B->>B: save the booking
+  B->>N: send(confirmation) with a timeout
+  N--xB: no answer in time
+  B->>B: keep it as pending, count the timeout
+  B-->>P: booking confirmed on screen
+  Note over B,N: later, a limited retry with the same idempotency key
+  B->>N: send(confirmation) again
+  N-->>B: done

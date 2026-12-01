@@ -1,0 +1,12 @@
+flowchart TD
+  Q1{"Is the pain about team independence<br/>or release rhythm?"}
+  Q2{"Is there measured evidence<br/>of uneven load?"}
+  Q3{"Are the boundaries stable?"}
+  X["Extract one module<br/>and record an ADR"]
+  S["Stay modular<br/>and revisit when the signals change"]
+  Q1 -- yes --> Q2
+  Q1 -- no --> S
+  Q2 -- yes --> Q3
+  Q2 -- no --> S
+  Q3 -- yes --> X
+  Q3 -- no --> S

@@ -1,0 +1,14 @@
+sequenceDiagram
+  actor P as Patient
+  participant B as Bookings
+  participant T as Patients
+  participant N as Notifications
+  participant D as Database
+  P->>B: press Book
+  B->>T: find(patientId)
+  T-->>B: patient details
+  B->>D: save the booking
+  B->>N: send(confirmation)
+  N-->>B: done
+  B-->>P: confirmed
+  Note over B,N: three modules, one process, one database

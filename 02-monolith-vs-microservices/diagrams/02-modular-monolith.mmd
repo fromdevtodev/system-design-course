@@ -1,0 +1,24 @@
+flowchart TB
+  subgraph APP["Northside application: one deployable unit"]
+    direction LR
+    subgraph BK["bookings"]
+      BKI["BookingService<br/>public"]
+    end
+    subgraph PT["patients"]
+      PTI["PatientDirectory<br/>public interface"]
+      PTX["internal: tables and implementation<br/>private"]
+      PTI --> PTX
+    end
+    subgraph NT["notifications"]
+      NTI["NotificationSender<br/>public interface"]
+      NTX["internal: implementation<br/>private"]
+      NTI --> NTX
+    end
+    subgraph BL["billing"]
+      BLI["BillingApi<br/>public interface"]
+    end
+    BKI -->|"uses the interface"| PTI
+    BKI -->|"uses the interface"| NTI
+    BKI -. "never the internals" .-x PTX
+  end
+  APP --> DB[("One database<br/>tables owned by modules")]

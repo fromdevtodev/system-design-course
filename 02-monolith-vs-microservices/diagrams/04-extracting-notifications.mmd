@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph BEFORE["Before: a method call inside one process"]
+    direction LR
+    B1["Bookings"] -->|"method call: fast, cannot get lost"| N1["Notifications"]
+  end
+  subgraph AFTER["After: a call across a network"]
+    direction LR
+    B2["Bookings"] -->|"network: delay, timeout, partial failure, versioned contract"| N2["Notifications service"]
+    N2 --> D2[("Its own database")]
+  end
+  BEFORE ==> AFTER

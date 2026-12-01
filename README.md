@@ -1,7 +1,7 @@
 # System Design — Chapters
 
 Written companions to the **From Dev to Dev** video course *System Design — From Developer to Software Architect*.
-Each chapter expands the video in reading format, in the same order as the video: concepts in depth, extra diagrams and the code explained. Code is **Java 21 / Spring Boot 4** (Maven); each chapter that has code is a self-contained project in its `code/` folder.
+Each chapter expands the video in reading format, in the same order as the video: concepts in depth, extra diagrams and the code explained. Code is **Java 21 / Spring Boot 4.1** (Maven); each chapter that has code is a self-contained project in its `code/` folder.
 
 Chapter layout: `NN-slug/README.md` (the chapter), `NN-slug/diagrams/` (diagram sources and images) and `NN-slug/code/` (the project).
 

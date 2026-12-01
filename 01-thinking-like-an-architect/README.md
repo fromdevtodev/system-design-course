@@ -470,13 +470,13 @@ Architecture is not about knowing the most technologies. It is about making deci
 
 ## 10. The code, explained
 
-The code is a small **Java 21 / Spring Boot 3** project in [`code/`](code/). It is the Northside booking application from the video: the same check-then-write flow, the same table, the same index, and the concurrency test from section 5.
+The code is a small **Java 21 / Spring Boot 4** project in [`code/`](code/). It is the Northside booking application from the video: the same check-then-write flow, the same table, the same index, and the concurrency test from section 5.
 
 ### Layout
 
 ```text
 code/
-├─ pom.xml                          Spring Boot 3.5, Java 21, PostgreSQL driver, Testcontainers
+├─ pom.xml                          Spring Boot 4.1, Java 21, PostgreSQL driver, Testcontainers 2
 ├─ docker-compose.yml               local PostgreSQL for running the app by hand
 └─ src/
    ├─ main/

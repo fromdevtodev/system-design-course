@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph M["Monolith: one unit, one database"]
+    direction TB
+    M1["All code, boundaries informal"] --> MD[("Database")]
+  end
+  subgraph MM["Modular monolith: one unit, one database"]
+    direction TB
+    A["Module A"] --> DB2[("Database<br/>tables owned by modules")]
+    B["Module B"] --> DB2
+    C["Module C"] --> DB2
+  end
+  subgraph MS["Microservices: many units, a database each"]
+    direction TB
+    SA["Service A"] --> DA[("DB A")]
+    SB["Service B"] --> DBB[("DB B")]
+    SC["Service C"] --> DC[("DB C")]
+    SA -. network .-> SB
+    SB -. network .-> SC
+  end
+  M ~~~ MM ~~~ MS
