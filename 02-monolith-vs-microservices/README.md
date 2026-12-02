@@ -1,6 +1,6 @@
 # 02 · Monolith vs Microservices: How Do You Choose?
 
-> [![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=FNucyattXoY) Written chapter for the video **Monolith vs Microservices: How Do You Choose?** — *System Design: From Developer to Software Architect*, by From Dev to Dev.
+> [![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=pOe9UOsh9CU) Written chapter for the video **Monolith vs Microservices: How Do You Choose?** — *System Design: From Developer to Software Architect*, by From Dev to Dev.
 > It follows the video in the same order, with more detail, extra diagrams and the Java code.
 > Previous: 01 · How to Think Like a Software Architect · Next: 03 · One API, many users _(planned)_
 
