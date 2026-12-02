@@ -9,8 +9,8 @@ Case studies are **illustrative designs** for systems with similar requirements.
 
 | # | Chapter | Status |
 |---|---|---|
-| 01 | [How to Think Like a Software Architect](01-thinking-like-an-architect/README.md) | Draft |
-| 02 | Monolith vs Microservices: How Do You Choose? | Planned |
+| 01 | [How to Think Like a Software Architect](01-thinking-like-an-architect/README.md) | Scripted |
+| 02 | [Monolith vs Microservices: How Do You Choose?](02-monolith-vs-microservices/README.md) | Scripted |
 | 03 | What Happens When Millions of Users Hit Your API? | Planned |
 | 04 | How to Choose the Right Database | Planned |
 | 05 | How Would You Design Amazon? | Planned |
