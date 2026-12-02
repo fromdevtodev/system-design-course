@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor P as Patient's app
+  participant LB as Load balancer
+  participant A as Instance A (dies)
+  participant B as Instance B
+  P->>LB: request
+  LB->>A: forward
+  Note over A: crashes
+  A--xLB: no answer (timeout)
+  Note over LB: the check has not noticed yet
+  LB->>B: bounded retry on another instance
+  B-->>LB: 200
+  LB-->>P: answer
+  Note over LB,A: after a few failed checks, A leaves the rotation
+  P->>LB: next request
+  LB->>B: only healthy instances

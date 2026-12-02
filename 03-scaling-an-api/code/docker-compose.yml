@@ -1,0 +1,44 @@
+# Three identical instances behind NGINX, plus Redis.
+#
+#   docker compose up --build                      sessions in each instance's memory (they get lost)
+#   SESSION_MODE=redis docker compose up --build   sessions in Redis (any instance can answer)
+#
+# Then run the requests from the chapter against http://localhost:8080.
+x-app: &app
+  build: .
+
+services:
+  redis:
+    image: redis:7-alpine
+
+  app1:
+    <<: *app
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SESSION_MODE:-local}
+      REDIS_HOST: redis
+      INSTANCE_ID: app1
+
+  app2:
+    <<: *app
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SESSION_MODE:-local}
+      REDIS_HOST: redis
+      INSTANCE_ID: app2
+
+  app3:
+    <<: *app
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SESSION_MODE:-local}
+      REDIS_HOST: redis
+      INSTANCE_ID: app3
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app1
+      - app2
+      - app3

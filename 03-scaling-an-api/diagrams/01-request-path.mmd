@@ -1,0 +1,6 @@
+flowchart LR
+  P["Patient's app"] -->|"1 name"| D["DNS"]
+  D -->|"address"| LB["Load balancer"]
+  LB -->|"2 spreads"| G["API gateway"]
+  G -->|"3 routes by path"| S["Service instances"]
+  S -->|"4 data"| DB[("Database")]

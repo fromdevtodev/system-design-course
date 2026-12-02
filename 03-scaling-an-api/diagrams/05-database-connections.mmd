@@ -1,0 +1,10 @@
+flowchart LR
+  subgraph APP["Application layer: scaled out"]
+    direction TB
+    I1["Instance 1<br/>pool of 10"]
+    I2["Instance 2<br/>pool of 10"]
+    I3["... 100 instances<br/>pool of 10"]
+  end
+  APP -->|"100 x 10 = 1 000 connections (illustrative)"| DB[("PostgreSQL<br/>max_connections: typically 100")]
+  APP -.->|"a pooling layer keeps the connections to the database few"| PL["Connection pooler"]
+  PL -.-> DB

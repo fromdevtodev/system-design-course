@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph BEFORE["Before: state inside each instance"]
+    direction LR
+    C1["Alex"] --> L1["Load balancer"]
+    L1 -->|"login"| A1["Instance 1<br/>session: alex"]
+    L1 -->|"next request"| A2["Instance 2<br/>no session: log in again"]
+  end
+  subgraph AFTER["After: state in a shared store"]
+    direction LR
+    C2["Alex"] --> L2["Load balancer"]
+    L2 --> B1["Instance 1<br/>no local state"]
+    L2 --> B2["Instance 2<br/>no local state"]
+    B1 --> R[("Redis<br/>sessions with expiry")]
+    B2 --> R
+  end
+  BEFORE ==> AFTER

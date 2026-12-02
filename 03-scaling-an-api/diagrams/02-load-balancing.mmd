@@ -1,0 +1,9 @@
+flowchart LR
+  C["Patients"] --> LB["Load balancer (layer 7)"]
+  LB -->|"traffic"| I1["Instance 1: healthy"]
+  LB -->|"traffic"| I2["Instance 2: healthy"]
+  LB -.->|"no traffic: out of rotation"| I3["Instance 3: failed its health check"]
+  HC["Health check:<br/>can you serve a request?"] -.-> I1
+  HC -.-> I2
+  HC -.-> I3
+  LB --- HC
