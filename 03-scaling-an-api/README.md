@@ -1,8 +1,8 @@
 # 03 · What Happens When Millions of Users Hit Your API?
 
-> [![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=FaTdKK-wNPU) Written chapter for the video **What Happens When Millions of Users Hit Your API?** — *System Design: From Developer to Software Architect*, by From Dev to Dev.
+> [![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v={{YOUTUBE_VIDEO_ID}}) Written chapter for the video **What Happens When Millions of Users Hit Your API?** — *System Design: From Developer to Software Architect*, by From Dev to Dev.
 > It follows the video in the same order, with more detail, extra diagrams and the Java code.
-> Previous: 02 · Monolith vs Microservices: How Do You Choose? · Next: 04 · How to Choose the Right Database _(planned)_
+> Previous: 02 · Monolith vs Microservices: How Do You Choose? · Next: [04 · How to Choose the Right Database](../04-choosing-a-database/README.md)
 
 **Northside Clinic** is a fictional clinic used as a running example. It is not a real company, and nothing here describes any real company's architecture. **Every number in this chapter is illustrative**: a peak of 50 000 requests per second, about 20 ms per request, about 500 requests per second per instance, pools of 10 connections. They are assumptions to reason with, not measurements. If your real numbers differ, the design changes with them.
 

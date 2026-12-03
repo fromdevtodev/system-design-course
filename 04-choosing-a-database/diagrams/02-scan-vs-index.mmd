@@ -1,0 +1,8 @@
+flowchart LR
+  Q["SELECT ... WHERE doctor_id = 7<br/>AND starts_at BETWEEN a AND b"]
+  Q --> S["Seq Scan<br/>reads every row of the table"]
+  Q --> I["Index Scan on (doctor_id, starts_at)<br/>walks the tree, then neighbouring leaves"]
+  S --> SR["work grows with table size"]
+  I --> IR["work grows with the rows returned"]
+  style I fill:#E3F7E9,stroke:#1E9E57
+  style S fill:#FDE3E3,stroke:#D64545

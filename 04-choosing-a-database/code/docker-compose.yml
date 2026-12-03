@@ -1,0 +1,20 @@
+# PostgreSQL with the Northside schema and ~2 million synthetic bookings (illustrative).
+#
+#   docker compose up -d                       # creates and loads the data (takes a minute)
+#   docker compose logs -f db                  # wait for "database system is ready to accept connections"
+#   docker compose exec db psql -U northside -d northside -f /scripts/03-explain-before.sql
+#
+# The scripts in ./sql are mounted at /scripts. Only 01 and 02 run automatically on first start.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: northside
+      POSTGRES_PASSWORD: northside
+      POSTGRES_DB: northside
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql:/scripts:ro
+      - ./sql/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/02-seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro

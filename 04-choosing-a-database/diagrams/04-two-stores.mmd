@@ -1,0 +1,9 @@
+sequenceDiagram
+  participant App as Application
+  participant DB as Relational database
+  participant S as Search engine
+  App->>DB: write booking (transaction commits)
+  App-xS: write the same booking (fails)
+  Note over DB,S: the two stores now disagree
+  App->>App: detect the difference (reconcile job)
+  App->>S: repair: re-index from the source of truth

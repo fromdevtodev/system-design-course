@@ -1,0 +1,24 @@
+erDiagram
+  PATIENT ||--o{ BOOKING : makes
+  DOCTOR ||--o{ SLOT : offers
+  SLOT ||--o| BOOKING : "taken by (UNIQUE slot_id)"
+  PATIENT {
+    bigint id PK
+    text name
+  }
+  DOCTOR {
+    bigint id PK
+    text name
+  }
+  SLOT {
+    bigint id PK
+    bigint doctor_id FK
+    timestamptz starts_at
+  }
+  BOOKING {
+    bigint id PK
+    bigint patient_id FK
+    bigint slot_id FK "UNIQUE"
+    text reason
+    timestamptz created_at
+  }

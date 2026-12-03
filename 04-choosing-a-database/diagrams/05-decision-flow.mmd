@@ -1,0 +1,9 @@
+flowchart TB
+  A["1. List the access patterns<br/>reads, writes, ranges, text, connections"] --> B["2. Check what each one needs<br/>consistency, ordering, volume"]
+  B --> C["3. Try the simplest store<br/>relational, with the right indexes"]
+  C --> D["4. Read the plan<br/>EXPLAIN ANALYZE on realistic data"]
+  D --> E{"Does a pattern still<br/>ask for more?"}
+  E -- no --> F["Keep it, and record the decision (ADR)"]
+  E -- yes --> G["Add or change one store<br/>for that pattern only"]
+  G --> H["Accept the cost: sync, operate, learn"]
+  H --> F

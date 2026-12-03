@@ -1,0 +1,12 @@
+flowchart TB
+  R["Root page<br/>keys: 40 | 80"] --> B1["Branch<br/>keys: 10 | 25"]
+  R --> B2["Branch<br/>keys: 50 | 65"]
+  R --> B3["Branch<br/>keys: 90 | 95"]
+  B2 --> L1["Leaf: 41..50"]
+  B2 --> L2["Leaf: 51..65"]
+  B2 --> L3["Leaf: 66..79"]
+  L1 -.->|"leaves are linked in order: ranges read neighbours"| L2
+  L2 -.-> L3
+  style R fill:#FFE4D6,stroke:#FF6B0F
+  style B2 fill:#FFE4D6,stroke:#FF6B0F
+  style L2 fill:#FFE4D6,stroke:#FF6B0F
