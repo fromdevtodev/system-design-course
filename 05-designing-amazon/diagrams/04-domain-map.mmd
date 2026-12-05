@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph Reads["Read side"]
+    CAT["Catalog<br/>read model"]
+    SEARCH["Search<br/>database index first"]
+  end
+  subgraph Buy["Purchase side"]
+    CART["Cart<br/>temporary"]
+    INV["Inventory<br/>reservations"]
+    ORD["Orders<br/>state machine"]
+  end
+  PAY(["Payment provider<br/>external"])
+  CAT --> CART
+  SEARCH --> CAT
+  CART -->|"start checkout"| INV
+  INV -->|"reserved"| ORD
+  ORD -->|"charge"| PAY
+  PAY -.->|"webhook: succeeded or failed"| ORD
+  ORD -->|"paid: confirm, cancelled: release"| INV
+  style INV fill:#FFE4D6,stroke:#FF6B0F
+  style PAY fill:#16314B,color:#fff

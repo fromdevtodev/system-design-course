@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor S as Shopper
+  participant O as Orders
+  participant P as Payment provider
+  participant R as Reconciler
+  S->>O: pay
+  O->>P: charge, key K
+  Note over P: slow, no answer yet
+  S->>O: pay again
+  O->>P: charge, the same key K
+  P-->>O: the saved result of the first request, not a second charge
+  Note over O: the order stays PENDING_PAYMENT
+  R->>O: find orders pending for too long
+  R->>P: what is the status of this payment?
+  P-->>R: succeeded
+  R->>O: PENDING_PAYMENT to PAID

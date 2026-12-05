@@ -2,7 +2,7 @@
 
 > [![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v={{YOUTUBE_VIDEO_ID}}) Written chapter for the video **How to Choose the Right Database** — *System Design: From Developer to Software Architect*, by From Dev to Dev.
 > It follows the video in the same order, with more detail, extra diagrams and the code.
-> Previous: [03 · What Happens When Millions of Users Hit Your API?](../03-scaling-an-api/README.md) · Next: 05 · How Would You Design Amazon? _(planned)_
+> Previous: [03 · What Happens When Millions of Users Hit Your API?](../03-scaling-an-api/README.md) · Next: [05 · How Would You Design Amazon?](../05-designing-amazon/README.md)
 
 **Northside Clinic** is a fictional clinic used as a running example. It is not a real company, and nothing here describes any real company's architecture. **Every number in this chapter is illustrative**: about 2 million bookings a year, 50 000 patients, 200 doctors. They are assumptions to reason with, not measurements. The two timings in the failure section were measured once, on synthetic data in a small sandbox, and are shown only to make the *shape* of the change visible. Yours will differ.
 

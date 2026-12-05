@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant A as Shopper A
+  participant B as Shopper B
+  participant DB as Database
+  Note over DB: stock = 1
+  A->>DB: read stock
+  DB-->>A: 1
+  B->>DB: read stock
+  DB-->>B: 1
+  A->>DB: stock = stock - 1
+  B->>DB: stock = stock - 1
+  Note over DB: stock = -1 and two orders exist
+  rect rgb(221, 244, 233)
+    Note over A,DB: the fix: one conditional statement
+    A->>DB: UPDATE ... SET stock = stock - 1 WHERE stock >= 1
+    DB-->>A: 1 row changed, you got it
+    B->>DB: the same UPDATE, waits for A, then re-checks
+    DB-->>B: 0 rows changed, sold out
+  end

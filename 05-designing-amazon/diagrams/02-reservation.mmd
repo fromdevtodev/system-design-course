@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> ACTIVE: reserve (conditional UPDATE changed one row)
+  ACTIVE --> CONFIRMED: payment succeeded before expiry
+  ACTIVE --> RELEASED: expired, or the order was cancelled
+  CONFIRMED --> [*]
+  RELEASED --> [*]
+  note right of RELEASED
+    the units go back to stock_available
+    safe to repeat
+  end note

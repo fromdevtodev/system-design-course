@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor S as Shopper
+  participant C as Cart
+  participant I as Inventory
+  participant O as Orders
+  participant P as Payment provider
+  S->>C: add to cart
+  S->>O: start checkout
+  O->>I: reserve 1 unit for 10 minutes
+  I-->>O: reserved (or sold out)
+  O->>O: CREATED to PENDING_PAYMENT
+  O->>P: charge, with an idempotency key
+  P-->>S: payment page
+  P-->>O: webhook: payment succeeded
+  O->>I: confirm the reservation
+  O->>O: PENDING_PAYMENT to PAID
