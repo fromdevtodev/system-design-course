@@ -1,0 +1,11 @@
+flowchart TB
+  subgraph Ladder[Quality ladder, illustrative bitrates]
+    direction TB
+    R720[720p · about 2.6 Mbps]
+    R480[480p · about 1.1 Mbps]
+    R240[240p · about 0.5 Mbps]
+  end
+  M[Measured throughput and buffer] --> D{Player decides per segment}
+  D -->|fast and buffer healthy| R720
+  D -->|in between| R480
+  D -->|slow or buffer nearly empty| R240

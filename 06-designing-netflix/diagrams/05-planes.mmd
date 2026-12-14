@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph Control[Control plane · few small requests]
+    direction TB
+    CAT[Catalog] --> SES[Session and rights]
+    SES --> CH[Choice of edge and manifest]
+  end
+  subgraph Data[Data plane · huge volume of bytes]
+    direction TB
+    ORI[(Origin)] --> SH[Shield cache]
+    SH --> ED[Edge caches]
+  end
+  U[Player] -->|which title, which edge?| Control
+  Control -->|manifest and edge address| U
+  U -->|segments| ED

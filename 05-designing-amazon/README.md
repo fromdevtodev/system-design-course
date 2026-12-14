@@ -1,8 +1,8 @@
 # 05 · How Would You Design Amazon?
 
-> [![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=mc5a7VvA61s) Written chapter for the video **How Would You Design Amazon?** — *System Design: From Developer to Software Architect*, by From Dev to Dev.
+> [![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v={{YOUTUBE_VIDEO_ID}}) Written chapter for the video **How Would You Design Amazon?** — *System Design: From Developer to Software Architect*, by From Dev to Dev.
 > It follows the video in the same order, with more detail, extra diagrams and the Java code.
-> Previous: [04 · How to Choose the Right Database](../04-choosing-a-database/README.md) · Next: 06 · How Does Netflix Handle Millions of Viewers? _(planned)_
+> Previous: [04 · How to Choose the Right Database](../04-choosing-a-database/README.md) · Next: [06 · How Does Netflix Handle Millions of Viewers?](../06-designing-netflix/README.md)
 
 > **Disclaimer.** This is an *illustrative design* for an online store with requirements similar to a very large one. It does **not** describe the private architecture of any real company, and the name in the title is only a hook. **Northside Market** is a fictional store. **Every number in this chapter is illustrative**: ten million products, about one hundred reads for each write, a reservation of ten minutes. They are assumptions to reason with, not measurements.
 

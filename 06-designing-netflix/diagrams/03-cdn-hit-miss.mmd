@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant V1 as Viewer 1
+  participant V2 as Viewer 2
+  participant E as Edge cache
+  participant O as Origin
+  V1->>E: GET seg-001.ts
+  Note over E: miss, nothing stored
+  E->>O: GET seg-001.ts
+  O-->>E: segment bytes
+  E-->>V1: segment bytes (stored)
+  V2->>E: GET seg-001.ts
+  Note over E: hit
+  E-->>V2: segment bytes

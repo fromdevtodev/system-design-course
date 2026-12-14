@@ -10,11 +10,11 @@ Case studies are **illustrative designs** for systems with similar requirements.
 | # | Chapter | Status |
 |---|---|---|
 | 01 | [How to Think Like a Software Architect](01-thinking-like-an-architect/README.md) | Scripted |
-| 02 | [Monolith vs Microservices: How Do You Choose?](02-monolith-vs-microservices/README.md) | Scripted |
-| 03 | [What Happens When Millions of Users Hit Your API?](03-scaling-an-api/README.md) | Scripted |
-| 04 | [How to Choose the Right Database](04-choosing-a-database/README.md) | Scripted |
-| 05 | [How Would You Design Amazon?](05-designing-amazon/README.md) | Scripted |
-| 06 | How Does Netflix Handle Millions of Viewers? | Planned |
+| 02 | [Monolith vs Microservices: How Do You Choose?](02-monolith-vs-microservices/README.md) | Draft |
+| 03 | [What Happens When Millions of Users Hit Your API?](03-scaling-an-api/README.md) | Draft |
+| 04 | [How to Choose the Right Database](04-choosing-a-database/README.md) | Draft |
+| 05 | [How Would You Design Amazon?](05-designing-amazon/README.md) | Draft |
+| 06 | [How Does Netflix Handle Millions of Viewers?](06-designing-netflix/README.md) | Draft |
 | 07 | How Would You Design Uber? | Planned |
 | 08 | How Would You Build WhatsApp? | Planned |
 | 09 | How Would You Design a Notification System? | Planned |

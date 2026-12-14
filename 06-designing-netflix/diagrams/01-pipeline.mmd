@@ -1,0 +1,8 @@
+flowchart LR
+  S[Master file] --> I[Ingest and check]
+  I --> E[Encode the quality ladder]
+  E --> G[Cut into segments]
+  G --> M[Write manifests]
+  M --> O[(Origin storage)]
+  O --> C[CDN edges]
+  C --> P[Player]

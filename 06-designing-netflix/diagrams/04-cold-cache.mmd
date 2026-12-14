@@ -1,0 +1,12 @@
+flowchart TB
+  subgraph Without[Without request collapsing]
+    direction TB
+    A1[1 000 viewers, same cold segment] --> A2[1 000 requests to the origin]
+    A2 --> A3[(Origin link saturated)]
+  end
+  subgraph With[With collapsing and a shield]
+    direction TB
+    B1[1 000 viewers, same cold segment] --> B2[Edge: one request goes up, the rest wait]
+    B2 --> B3[Shield: one request to the origin]
+    B3 --> B4[(Origin sees one request)]
+  end
