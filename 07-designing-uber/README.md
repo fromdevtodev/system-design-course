@@ -1,8 +1,8 @@
 # 07 · How Would You Design Uber?
 
-> [![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=9pUAnNNDdHc) Written chapter for the video **How Would You Design Uber?** — *System Design: From Developer to Software Architect*, by From Dev to Dev.
+> [![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v={{YOUTUBE_VIDEO_ID}}) Written chapter for the video **How Would You Design Uber?** — *System Design: From Developer to Software Architect*, by From Dev to Dev.
 > It follows the video in the same order, with more detail, extra diagrams and code you can run.
-> Previous: [06 · How Does Netflix Handle Millions of Viewers?](../06-designing-netflix/README.md) · Next: 08 · How Would You Build WhatsApp? _(planned)_
+> Previous: [06 · How Does Netflix Handle Millions of Viewers?](../06-designing-netflix/README.md) · Next: [08 · How Would You Build WhatsApp?](../08-designing-whatsapp/README.md)
 
 > **Disclaimer.** This is an *illustrative design* for a ride-hailing service with requirements similar to a very large one. It does **not** describe the private architecture of any real company, and the name in the title is only a hook. **Northside Rides** is a fictional service. Every number is an assumption to reason with, not a measurement. The only statement attributed to a real company (its public description of the H3 grid) comes from its own blog, is marked as such and is dated in the references.
 

@@ -1,0 +1,5 @@
+stateDiagram-v2
+  [*] --> Sent: stored in the mailbox
+  Sent --> Delivered: receiver phone confirms
+  Delivered --> Read: receiver opens the chat
+  Read --> [*]

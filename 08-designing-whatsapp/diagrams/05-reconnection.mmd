@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant S as Server
+  participant M as Mailbox
+  participant B as Receiver phone
+  S->>B: envelope n=1, id m-1
+  B->>B: show m-1, remember id
+  B--xS: ack m-1 (lost)
+  Note over S,M: no ack: keep m-1 in the mailbox
+  B->>S: reconnect
+  S->>M: pending messages
+  S->>B: envelope n=1, id m-1 (again)
+  B->>B: id already seen: do not show
+  B->>S: ack m-1
+  S->>M: remove m-1

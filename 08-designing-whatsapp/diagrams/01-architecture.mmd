@@ -1,0 +1,9 @@
+flowchart LR
+  PA[Phone A] <-->|open line| CA[Connection server 12]
+  PB[Phone B] <-->|open line| CB[Connection server 417]
+  CA --> PM[(Presence map<br/>user to server)]
+  CB --> PM
+  CA --> MS[Message service<br/>numbers and stores]
+  MS --> MB[(Durable mailbox<br/>per user)]
+  MS -->|find the server| PM
+  MS -->|push| CB

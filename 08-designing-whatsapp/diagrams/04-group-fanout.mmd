@@ -1,0 +1,8 @@
+flowchart LR
+  S[Sender] --> G[Message service<br/>one number for the group]
+  G --> M1[(Mailbox ana)]
+  G --> M2[(Mailbox leo)]
+  G --> M3[(Mailbox mia)]
+  G --> M4[(Mailbox sam)]
+  M2 -.->|state: delivered| ST[Summary for the sender<br/>least advanced member]
+  M4 -.->|state: waiting| ST

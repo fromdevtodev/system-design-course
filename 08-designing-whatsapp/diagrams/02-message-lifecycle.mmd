@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant A as Sender phone
+  participant S as Message service
+  participant M as Mailbox of B
+  participant B as Receiver phone
+  A->>S: send(id, text)
+  S->>M: store envelope (number n)
+  S-->>A: sent
+  S->>B: push envelope
+  B-->>S: ack(id)
+  S->>M: remove from mailbox
+  S-->>A: delivered
+  B->>S: read(id)
+  S-->>A: read
