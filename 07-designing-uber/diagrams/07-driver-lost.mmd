@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant P as Passenger
+  participant S as Server
+  participant D as Driver phone
+  D->>S: accept trip
+  S-->>P: driver on the way
+  loop every few seconds
+    D->>S: heartbeat
+  end
+  Note over D: tunnel: connection lost
+  Note over S: no heartbeat for longer than the limit
+  S->>S: expire the assignment, release the driver
+  S-->>P: finding another car
+  S->>S: search again with the next candidate

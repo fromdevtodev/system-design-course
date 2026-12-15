@@ -1,0 +1,6 @@
+flowchart LR
+  A[Driver app] -->|position every 4 s| G[Gateway]
+  G -->|check sender| E[(Position entry<br/>one per driver, in memory)]
+  G -->|move to cell| X[(Cell index<br/>in memory)]
+  E -.->|time to live| EXP[Expires when quiet]
+  E -.->|a sample| H[(Durable history<br/>off the critical path)]

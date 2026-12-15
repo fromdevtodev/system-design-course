@@ -1,0 +1,10 @@
+flowchart LR
+  DP[Driver phones] --> GW[Gateway]
+  GW --> IDX[(Cell index · memory)]
+  PP[Passenger phone] --> MS[Matching service]
+  MS --> IDX
+  MS --> CL[(Driver claims)]
+  MS --> TS[Trip service · state]
+  TS --> RT[Real-time channel]
+  RT --> DP
+  RT --> PP

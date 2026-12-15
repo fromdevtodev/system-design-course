@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant P as Passenger
+  participant M as Matching service
+  participant I as Cell index
+  participant C as Driver claims
+  participant D as Driver phone
+  P->>M: request ride
+  M->>I: nearby(point, radius)
+  I-->>M: candidates, nearest first
+  loop next candidate until someone accepts
+    M->>C: claim(driver, trip)
+    alt claim won
+      M->>D: offer (15 s to accept)
+      D-->>M: accept
+    else already taken
+      Note over M: go to the next candidate
+    end
+  end
+  M-->>P: driver found

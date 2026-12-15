@@ -1,0 +1,18 @@
+stateDiagram-v2
+  [*] --> Requested
+  Requested --> Offered
+  Offered --> Offered: next candidate
+  Offered --> Accepted
+  Offered --> Expired
+  Accepted --> Arriving
+  Accepted --> Requested: assignment expired
+  Arriving --> InProgress
+  Arriving --> Requested: assignment expired
+  InProgress --> Completed
+  Requested --> Cancelled
+  Offered --> Cancelled
+  Accepted --> Cancelled
+  Arriving --> Cancelled
+  Completed --> [*]
+  Cancelled --> [*]
+  Expired --> [*]

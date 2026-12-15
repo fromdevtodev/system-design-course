@@ -1,0 +1,16 @@
+flowchart TB
+  subgraph R1[ ]
+    direction LR
+    C1[C2] --- D1[D2] --- E1[E2]
+  end
+  subgraph R2[ ]
+    direction LR
+    C2[C3] --- D2[D3 · passenger] --- E2[E3]
+  end
+  subgraph R3[ ]
+    direction LR
+    C3[C4] --- D3[D4] --- E3[E4]
+  end
+  R1 --- R2 --- R3
+  D2 ==> Q[Search reads these nine cells only]
+  style D2 fill:#FFE7DD,stroke:#FF6B0F,stroke-width:3px

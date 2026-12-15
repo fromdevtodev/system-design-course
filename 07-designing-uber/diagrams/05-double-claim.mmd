@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant A as Request A
+  participant DB as Driver row
+  participant B as Request B
+  Note over DB: state = FREE
+  A->>DB: UPDATE ... SET RESERVED WHERE state = 'FREE'
+  B->>DB: UPDATE ... SET RESERVED WHERE state = 'FREE'
+  DB-->>A: 1 row changed (won)
+  DB-->>B: 0 rows changed (lost)
+  Note over B: go to the next candidate

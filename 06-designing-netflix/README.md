@@ -1,8 +1,8 @@
 # 06 · How Does Netflix Handle Millions of Viewers?
 
-> [![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=671aIAs0svo) Written chapter for the video **How Does Netflix Handle Millions of Viewers?** — *System Design: From Developer to Software Architect*, by From Dev to Dev.
+> [![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v={{YOUTUBE_VIDEO_ID}}) Written chapter for the video **How Does Netflix Handle Millions of Viewers?** — *System Design: From Developer to Software Architect*, by From Dev to Dev.
 > It follows the video in the same order, with more detail, extra diagrams and code you can run.
-> Previous: [05 · How Would You Design Amazon?](../05-designing-amazon/README.md) · Next: 07 · How Would You Design Uber? _(planned)_
+> Previous: [05 · How Would You Design Amazon?](../05-designing-amazon/README.md) · Next: [07 · How Would You Design Uber?](../07-designing-uber/README.md)
 
 > **Disclaimer.** This is an *illustrative design* for a video-on-demand service with requirements similar to a very large one. It does **not** describe the private architecture of any real company, and the name in the title is only a hook. **Northside Stream** is a fictional service. Every number is an assumption to reason with, not a measurement. The few statements attributed to a real company come from its own public documentation, are marked as such and are dated in the references.
 
